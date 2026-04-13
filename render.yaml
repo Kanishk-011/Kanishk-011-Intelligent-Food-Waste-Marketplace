@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: food-waste-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: sqlite-data
+      mountPath: /data
+      sizeGB: 1
+    # Automatically injected variables plus placeholders for the user
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:////data/food_waste.db
+      - key: FRONTEND_URL
+        sync: false  # Will be provided via UI after frontend is deployed
+      - key: SECRET_KEY
+        generateValue: true
