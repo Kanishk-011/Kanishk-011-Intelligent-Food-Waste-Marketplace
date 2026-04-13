@@ -124,6 +124,26 @@ npm run dev
 
 ---
 
+## ☁️ Cloud Deployment
+
+This project is pre-configured for seamless cloud deployment using **Vercel** and **Render**.
+
+### Backend (Render)
+1. Fork or push this repository to GitHub.
+2. Log into [Render](https://render.com/) and click **New Blueprint Instance**.
+3. Select the repository. Render will automatically detect the `render.yaml` configuration.
+4. It will provision a Python web service and attach a **1GB Persistent Disk** for your SQLite database so you never lose data on restarts.
+5. Provide the `FRONTEND_URL` environment variable to ensure CORS works smoothly.
+
+### Frontend (Vercel)
+1. Log into [Vercel](https://vercel.com/) and create a **New Project**.
+2. Select the repository and set the **Root Directory** to `frontend`.
+3. Set the Framework Preset to **Vite**.
+4. Add an Environment Variable named `VITE_API_URL` pointing to your new Render backend URL (e.g., `https://your-backend.onrender.com`).
+5. Deploy. The included `vercel.json` ensures React Router handles page refreshes correctly.
+
+---
+
 ## 🧑‍💻 Demo Accounts
 
 | Role | Email | Password |
